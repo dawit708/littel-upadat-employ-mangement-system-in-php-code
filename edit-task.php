@@ -1,0 +1,87 @@
+<?php 
+session_start(); 
+if(isset($_SESSION['role']) && isset($_SESSION['id'])) { 
+     include "DB_connection.php";
+     include "app/model/Task.php";
+      include "app/model/User.php";
+
+     if(!isset($_GET['id'])){
+        header("location: tasks.php"); 
+       exit(); 
+     }
+     $id= $_GET['id'];
+    $task = get_task_by_id($conn,$id);
+     if($task==0){
+        header("location: tasks.php"); 
+       exit(); 
+     }
+ $users = get_all_users($conn); 
+?>
+<!DOCTYPE html>
+<html>
+<head>
+<title> Edit Task</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<input type="checkbox" id="checkbox">
+<?php include "inc/header.php" ?>
+<div class="body">
+<?php include "inc/nav.php" ?>
+<section class="section-1">
+   <h4 class="title">Edit task <a href="tasks.php">Tasks</a></h4>
+   <form class="form-1" method="POST" action="app/Update-task.php">
+   <?php if (isset($_GET['error'])) {?>
+<div class="danger" role="alert">
+<?php echo stripslashes($_GET['error']);?>
+</div>
+<?php } ?>
+
+<?php if (isset($_GET['success'])) { ?>
+<div class="success" role="alert">
+<?php echo stripslashes($_GET['success']);?>
+</div>
+<?php } ?>
+    <div class="input-holder">
+        <label >Title</label>
+        <input type="text" name="title" class="input-1" placeholder="title" value="<?= $task['title']?>"> <br>
+    </div>
+    <div class="input-holder">
+        <label >Description </label>   
+    <textarea name="description" rows="5" cols="15" class="input-1"><?= $task['description']?></textarea><br>
+    </div>
+     <div class="input-holder">
+        <label>Assigned To</label>
+        <select name="assigned_to" class="input-1">
+            <option value="">Select employee</option>
+            <?php if ($users != 0) { 
+                foreach($users as $user) { 
+                   if ($task['assigned_to']==$user['id']) {?>
+                       <option value="<?=$user['id']?>"><?=$user['full_name']?></option>
+                  <?php } else {?>
+                    <option selected value="<?=$user['id']?>"><?=$user['full_name']?></option>
+                
+            <?php } }} ?>
+        </select>
+    </div>
+    <div class="input-holder">
+        <input type="text" name="id" value="<?= $task['id']?>"hidden>
+    </div>
+    <button class="edit-btn">Update</button>
+   </form>
+</section>
+</div>
+<script type="text/javascript">
+    var active = document.querySelector("#navList li:nth-child(4)");
+    active.classList.add("active"); 
+</script>
+</body>
+</html>
+<?php 
+} else { 
+    $em = "First login"; 
+    header("location: login.php?error=$em"); 
+    exit(); 
+} 
+?>
