@@ -13,10 +13,10 @@ if ($_SESSION['role'] !== 'admin') {
 
 if($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-    if(!isset($_POST['title'], $_POST['description'], $_POST['assigned_to'])) {
-        header("Location: ../create_task.php?error=" . urlencode("All fields are required"));
-        exit();
-    }
+    if(!isset($_POST['title'], $_POST['description'], $_POST['assigned_to'], $_POST['due_date'])) {
+    header("Location: ../create_task.php?error=" . urlencode("All fields are required"));
+    exit();
+}
 
     require "../DB_connection.php";
     require "model/Task.php";
@@ -25,9 +25,10 @@ if($_SERVER['REQUEST_METHOD'] === 'POST') {
         return htmlspecialchars(trim($data), ENT_QUOTES, 'UTF-8');
     }
 
-    $title       = validate_input($_POST['title']);
+    $title = validate_input($_POST['title']);
     $description = validate_input($_POST['description']);
     $assigned_to = validate_input($_POST['assigned_to']);
+    $due_date = validate_input($_POST['due_date']);
 
     if($title === "") {
         header("Location: ../create_task.php?error=" . urlencode("Title is required"));
@@ -44,7 +45,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit();
     }
 
-    $data = [$title, $description, $assigned_to];
+    $data = [$title, $description, $assigned_to,$due_date];
 
     if(insert_tasker($conn, $data)) {
         header("Location: ../create_task.php?success=" . urlencode("Task added successfully"));

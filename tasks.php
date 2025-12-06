@@ -1,6 +1,6 @@
 <?php 
 session_start(); 
-if(isset($_SESSION['role']) && isset($_SESSION['id'])) { 
+if(isset($_SESSION['role']) && isset($_SESSION['id'])&& $_SESSION['role']=="admin") { 
     include "DB_connection.php";
     include "app/model/Task.php";
      include "app/model/User.php";
@@ -20,7 +20,7 @@ if(isset($_SESSION['role']) && isset($_SESSION['id'])) {
 <div class="body">
 <?php include "inc/nav.php" ?>
 <section class="section-1">
-<h4 class="title">All tasks<a href="create_task.php">create_task</a></h4>
+<h4 class="title">All tasks (3)<a href="create_task.php">create_task</a></h4>
 
     <?php if (isset($_GET['success'])) { ?>
 <div class="success" role="alert">
@@ -36,6 +36,8 @@ if(isset($_SESSION['role']) && isset($_SESSION['id'])) {
   <th>Title</th>
 <th>description</th>
 <th>assigned_to</th>
+<th>Due Date</th>
+<th>Status</th>
 <th>Action</th>
  </tr>
 <?php $i = 0; foreach ( $tasks as $task) { ?>
@@ -50,6 +52,8 @@ if(isset($_SESSION['role']) && isset($_SESSION['id'])) {
         echo $user['full_name'];
     }}?>
 </td>
+ <td><?= htmlspecialchars($task['due_date']) ?></td>
+ <td><?= htmlspecialchars($task['status']) ?></td>
  <td>
  <a href="edit-task.php?id=<?= $task['id'] ?>" class="edit-btn">Edit</a>
  <a href="delete-task.php?id=<?= $task['id'] ?>" class="delete-btn">Delete</a>

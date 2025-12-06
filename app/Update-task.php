@@ -13,7 +13,7 @@ if ($_SESSION['role'] !== 'admin') {
 
 if($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-    if(!isset($_POST['title'],$_POST['id'], $_POST['description'], $_POST['assigned_to'])) {
+    if(!isset($_POST['title'],$_POST['id'], $_POST['due_date'], $_POST['description'], $_POST['assigned_to'])) {
         header("Location: ../create_task.php?error=" . urlencode("All fields are required"));
         exit();
     }
@@ -29,6 +29,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST') {
     $description = validate_input($_POST['description']);
     $assigned_to = validate_input($_POST['assigned_to']);
       $id = validate_input($_POST['id']);
+     $due_date = validate_input($_POST['due_date']);
 
     if($title === "") {
         header("Location: ../edit-task.php?error=" . urlencode("Title is required $em&id=$id"));
@@ -45,7 +46,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit();
     }
 
-    $data = [$title, $description, $assigned_to,$id];
+    $data = [$title, $description, $assigned_to,$id,$due_date];
 
     if(Update_task($conn, $data)) {
         header("Location: ../edit-task.php?success=" . urlencode("Task Update successfully $em&id=$id"));

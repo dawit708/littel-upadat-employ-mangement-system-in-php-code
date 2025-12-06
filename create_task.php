@@ -1,6 +1,6 @@
 <?php 
 session_start(); 
-if(isset($_SESSION['role']) && isset($_SESSION['id'])) { 
+if(isset($_SESSION['role']) && isset($_SESSION['id'])&& $_SESSION['role']=="admin") { 
     include "DB_connection.php";
     include "app/model/User.php";
 
@@ -32,12 +32,17 @@ if(isset($_SESSION['role']) && isset($_SESSION['id'])) {
 
     <div class="input-holder">
         <label>Title</label>
-        <input type="text" name="title" class="input-1" placeholder="title">
+        <input type="text" name="title" class="input-1" placeholder="title"> <br>
     </div>
 
     <div class="input-holder">
         <label>Description</label>
         <textarea name="description" class="input-1" placeholder="description"></textarea>
+    </div>
+    
+    <div class="input-holder">
+        <label>Due Date</label>
+     <input type="date" name="due_date" class="input-1" placeholder="due_date"> <br>
     </div>
 
     <div class="input-holder">

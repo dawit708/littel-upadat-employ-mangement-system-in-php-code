@@ -3,7 +3,7 @@
 function insert_tasker(PDO $conn, array $data): bool
 {
     try {
-        $sql = "INSERT INTO tasker (title, description, assigned_to) VALUES (?, ?, ?)";
+        $sql = "INSERT INTO tasker (title, description, assigned_to, due_date) VALUES (?, ?, ?,?)";
         $stmt = $conn->prepare($sql);
         return $stmt->execute($data);
     } catch (PDOException $e) {
@@ -12,7 +12,7 @@ function insert_tasker(PDO $conn, array $data): bool
     }
 }
 function get_all_tasker($conn) {
-    $sql = "SELECT * FROM tasker";
+    $sql = "SELECT * FROM tasker ORDER BY id DESC";
     $stmt = $conn->prepare($sql);
     $stmt->execute([]);
     
@@ -44,9 +44,14 @@ function get_task_by_id($conn, $id) {
 }
 
 function Update_task($conn, $data) {
-    $sql = "UPDATE tasker SET title=?, description=?, assigned_to=?WHERE id=?";
+    $sql = "UPDATE tasker SET title=?, description=?, assigned_to=?,due_date=?WHERE id=?";
     $stmt = $conn->prepare($sql);
     $stmt->execute($data);
+}
+function Update_task_status($conn, $data){
+    $sql = "UPDATE tasker SET status=? WHERE id=?";
+    $stmt = $conn->prepare($sql);
+    return $stmt->execute($data);
 }
 function get_all_tasker_by_id($conn,$id) {
     $sql = "SELECT * FROM tasker WHERE assigned_to=?";

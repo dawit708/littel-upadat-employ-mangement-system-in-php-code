@@ -1,6 +1,6 @@
 <?php 
 session_start(); 
-if(isset($_SESSION['role']) && isset($_SESSION['id'])) { 
+if(isset($_SESSION['role']) && isset($_SESSION['id']) && $_SESSION['role']=="admin") { 
      include "DB_connection.php";
      include "app/model/Task.php";
       include "app/model/User.php";
@@ -50,6 +50,10 @@ if(isset($_SESSION['role']) && isset($_SESSION['id'])) {
     <div class="input-holder">
         <label >Description </label>   
     <textarea name="description" rows="5" cols="15" class="input-1"><?= $task['description']?></textarea><br>
+    </div>
+    <div class="input-holder">
+        <label >Snooze</label>
+        <input type="date" name="due_date" class="input-1" placeholder="Snooze" value="<?= $task['due_date']?>"> <br>
     </div>
      <div class="input-holder">
         <label>Assigned To</label>

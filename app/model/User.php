@@ -45,4 +45,11 @@ function get_user_by_id($conn, $id) {
     }
     return $user;
 }
+function Update_profile($conn, $data) {
+    $sql = "UPDATE employers SET full_name=?, password=? WHERE id=?";
+    $stmt = $conn->prepare($sql);
+    return $stmt->execute($data);
+}
 ?>
+
+

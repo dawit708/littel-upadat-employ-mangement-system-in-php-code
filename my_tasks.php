@@ -5,7 +5,6 @@ if(isset($_SESSION['role']) && isset($_SESSION['id'])) {
     include "app/model/Task.php";
      include "app/model/User.php";
     $tasks = get_all_tasker_by_id($conn, $_SESSION['id']); 
-    $users = get_all_users($conn);
 ?>
 <!DOCTYPE html>
 <html>
@@ -35,7 +34,8 @@ if(isset($_SESSION['role']) && isset($_SESSION['id'])) {
  <th>#</th>
   <th>Title</th>
 <th>description</th>
-<th>assigned_to</th>
+<th>Status</th>
+<th>Due Date</th>
 <th>Action</th>
  </tr>
 <?php $i = 0; foreach ( $tasks as $task) { ?>
@@ -43,16 +43,10 @@ if(isset($_SESSION['role']) && isset($_SESSION['id'])) {
  <td><?= ++$i ?></td>
  <td><?= htmlspecialchars($task['title']) ?></td>
  <td><?= htmlspecialchars($task['description']) ?></td>
+  <td><?= htmlspecialchars($task['status']) ?></td>
+    <td><?= htmlspecialchars($task['due_date']) ?></td>
  <td>
-    <?php 
-    foreach($users as $user){
-    if($user['id']==htmlspecialchars($task['assigned_to'])){
-        echo $user['full_name'];
-    }}?>
-</td>
- <td>
- <a href="edit-task.php?id=<?= $task['id'] ?>" class="edit-btn">Edit</a>
- <a href="delete-task.php?id=<?= $task['id'] ?>" class="delete-btn">Delete</a>
+ <a href="edit-task-employee.php?id=<?= $task['id'] ?>" class="edit-btn">Edit</a>
  </td>
  </tr> 
   <?php } ?>
