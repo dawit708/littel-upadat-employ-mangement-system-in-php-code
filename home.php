@@ -1,6 +1,7 @@
 
 <?php
-// home.php — Professional Employee Management System Homepage
+session_start();
+include("regconnect.php")
 ?>
 <!DOCTYPE html>
 <html lang="en">
