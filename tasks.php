@@ -4,8 +4,27 @@ if(isset($_SESSION['role']) && isset($_SESSION['id'])&& $_SESSION['role']=="admi
     include "DB_connection.php";
     include "app/model/Task.php";
      include "app/model/User.php";
+     $text="All Task";
+     if (isset($_GET['due_date']) && $_GET['due_date'] =="Due Today") {
+        $text="Due Today";
+        $tasks = get_all_tasker_due_today($conn); 
+         $num_task =count_tasks_due_today($conn);
+     }else if (isset($_GET['due_date']) && $_GET['due_date'] =="Overdue") {
+        $text="Overdue";
+        $tasks = get_all_tasker_overdue($conn); 
+        $num_task =count_tasks_overdue($conn);
+     }else if (isset($_GET['due_date']) && $_GET['due_date'] =="No Deadline") {
+        $text="No Deadline";
+        $tasks = get_all_tasker_NoDeadline($conn); 
+         $num_task =count_tasks_NoDeadline($conn);
+     } else{
     $tasks = get_all_tasker($conn); 
+    $num_task =count_tasks($conn);
+
+     }
     $users = get_all_users($conn);
+
+
 ?>
 <!DOCTYPE html>
 <html>
@@ -20,8 +39,15 @@ if(isset($_SESSION['role']) && isset($_SESSION['id'])&& $_SESSION['role']=="admi
 <div class="body">
 <?php include "inc/nav.php" ?>
 <section class="section-1">
-<h4 class="title">All tasks (3)<a href="create_task.php">create_task</a></h4>
-
+<h4 class="title-2">
+<a href="create_task.php" class="edit-btn" >create_task</a>
+<a href="tasks.php?due_date=Due Today">Due Today</a>
+<!-- <a href="tasks.php?due_date=Due This week">Due This week</a> -->
+<a href="tasks.php?due_date=Overdue">Overdue</a>
+<a href="tasks.php?due_date=No Deadline">No Deadline</a>
+<a href="tasks.php">All Tasks</a>
+</h4>
+<h4 class="title-2"><?=$text?> (<?= $num_task?>)</h4>
     <?php if (isset($_GET['success'])) { ?>
 <div class="success" role="alert">
 <?php 
@@ -51,8 +77,15 @@ if(isset($_SESSION['role']) && isset($_SESSION['id'])&& $_SESSION['role']=="admi
     if($user['id']==htmlspecialchars($task['assigned_to'])){
         echo $user['full_name'];
     }}?>
+<td>
+<?php 
+    if (empty($task['due_date']) || $task['due_date'] == "0000-00-00") {
+        echo "No Deadline";
+    } else {
+        echo htmlspecialchars($task['due_date']);
+    }
+?>
 </td>
- <td><?= htmlspecialchars($task['due_date']) ?></td>
  <td><?= htmlspecialchars($task['status']) ?></td>
  <td>
  <a href="edit-task.php?id=<?= $task['id'] ?>" class="edit-btn">Edit</a>

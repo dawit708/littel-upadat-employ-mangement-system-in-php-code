@@ -50,6 +50,12 @@ function Update_profile($conn, $data) {
     $stmt = $conn->prepare($sql);
     return $stmt->execute($data);
 }
+function count_employers($conn) {
+    $sql = "SELECT id FROM employers WHERE role='employee'";
+    $stmt = $conn->prepare($sql);
+    $stmt->execute([]); 
+    return $stmt->rowCount();
+}
 ?>
 
 

@@ -1,6 +1,6 @@
 <nav class="side-bar">
 <div class="user-p">
-<img src="img/user.png" alt="User">
+<img src="img/admin.jpg" alt="User">
 <h4>@<?=$_SESSION['username']?></h4>
 </div>
 <?php 
@@ -10,7 +10,7 @@ if( $_SESSION['role'] == "employee"){
 <!-- employ navigation bar -->
 <ul id="navList">
 <li>
-<a href="#">
+<a href="index.php">
 <i class="fa fa-tachometer" aria-hidden="true"></i>
 <span>Dashboard</span>
 </a>
@@ -46,7 +46,7 @@ if( $_SESSION['role'] == "employee"){
 <!-- admin navigations -->
 <ul id="navList">
 <li>
-<a href="#">
+<a href="index.php">
 <i class="fa fa-dashboard" aria-hidden="true"></i>
 <span>Dashboard</span>
 </a>
@@ -70,10 +70,18 @@ if( $_SESSION['role'] == "employee"){
 </a>
 </li>
 <li>
+<a href="attendance.php">
+<i class="fa fa-bell" aria-hidden="true"></i>
+<span>Attendance</span>
+</a>
+</li>
+<li>
 <a href="notifications.php">
 <i class="fa fa-bell" aria-hidden="true"></i>
 <span>Notifications</span>
 </a>
+</li>
+
 </li>
 <li>
 <a href="logout.php">

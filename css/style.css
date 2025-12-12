@@ -68,6 +68,34 @@ outline: none;
 transition: background 1s;
 box-shadow: 0 8px 16px 0 rgba(0,0, 0.2),0 6px 20px 0 rgba(0, 0, 0, 0.19)
 }
+ .section-1 .title-2 {
+      margin: 30px;
+      font-family: Arial, sans-serif;
+    }
+
+   .edit-btn-1{ 
+     text-decoration: none;
+     display: inline-block;
+     border: none;
+     background: green;
+     padding: 10px 15px;
+     color: white;
+     font-size: 14px;
+     border-radius: 5px;
+     cursor: pointer;
+     outline: none;
+     transition: background 0.3s ease;
+     box-shadow: 0 8px 16px rgba(0,0,0,0.2), 0 6px 20px rgba(0,0,0,0.19);
+
+} 
+
+.edit-btn-1:hover {
+     background: darkgreen;
+}
+.section-1 .title-2 a {
+     display: inline-block;
+	 margin-left: 10px;
+}
 .section-1 .title a:hover{
 	color: violet;
 }
@@ -230,4 +258,6 @@ border-color: #555;
 	padding: 10px;
 	margin-bottom: 10px;
 }
+
+
 

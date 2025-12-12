@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="./registerCSS/style.css">
 </head>
 <body>
-  <div class="continer" id="signUp" style="display:none">
+<div class="continer" id="signUp" style="display:none">
 <h1 class="Form-title">Register</h1>
 <form method="post" action="singup.php" >
 <div class="input-group">
@@ -38,8 +38,9 @@
 ........or........
 </p>
 <div class="icons">
-    <i class="fab fa-google"></i> 
-     <i class="fab fa-facebook"></i> 
+  <a href="google-login.php"><i class="fab fa-google"></i></a>                                                  
+ 
+      <i class="fab fa-facebook"></i> 
 </div>
 <div class="links">
     <p>Already Have Account?</p>
